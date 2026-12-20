@@ -4,7 +4,7 @@ Plugin moderasi chat dan kontrol command untuk **Paper 26.2** dengan **Java 25**
 
 ## Instalasi
 
-1. Build dengan `mvn clean verify` atau ambil JAR ChadPlus yang sudah dibuild.
+1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.0.0.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/ee7c22b72738c863fc0aea93c411c553360d8047/ChadPlus-1.0.0.jar)
 2. Salin `ChadPlus-1.0.0.jar` ke folder `plugins/` server, lalu jalankan ulang server.
 3. Edit `plugins/ChadPlus/config.yml` sesuai aturan server. Jalankan `/chadplus reload` untuk menerapkannya.
 
