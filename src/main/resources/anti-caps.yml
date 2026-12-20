@@ -1,0 +1,3 @@
+enabled: true
+min-letters: 8
+max-percent: 70

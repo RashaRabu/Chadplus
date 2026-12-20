@@ -1,0 +1,4 @@
+enabled: true
+# Memperbolehkan host ini dan subdomainnya.
+allowed-hosts: []
+domain-suffixes: [com, net, org, io, gg, id, me, xyz, info, biz, co, uk, de, ru, online, shop, dev, app, site, games, mc]

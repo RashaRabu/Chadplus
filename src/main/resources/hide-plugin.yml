@@ -1,0 +1,3 @@
+# Sembunyikan command discovery plugin dari pemain biasa.
+enabled: true
+discovery-labels: [plugins, pl, version, ver, about, help, '?']

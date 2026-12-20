@@ -1,0 +1,4 @@
+# Nama file mengikuti nama world. Ubah enabled ke true untuk menerapkan aturan.
+# allowed: [] menutup semua command untuk pemain biasa di world ini.
+enabled: false
+allowed: [chattoggle]

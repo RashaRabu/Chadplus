@@ -27,18 +27,9 @@ record Settings(
 
     record Broadcast(List<String> messages, long initialDelay, long interval, int centerWidth) {}
 
-    static Settings load(FileConfiguration config) {
+    static Settings load(FileConfiguration config, Map<String, List<String>> worldLabels) {
         Map<String, Set<String>> worlds = new HashMap<>();
-        ConfigurationSection worldConfig = config.getConfigurationSection("commands.worlds");
-        if (worldConfig != null) {
-            worldConfig.getValues(false).forEach((world, labels) -> {
-                if (!(labels instanceof List<?> list) || list.stream().anyMatch(label -> !(label instanceof String))) {
-                    throw new IllegalArgumentException("commands.worlds." + world + " harus berisi daftar command");
-                }
-                worlds.put(world.toLowerCase(Locale.ROOT),
-                        commands(list.stream().map(String.class::cast).toList()));
-            });
-        }
+        worldLabels.forEach((world, labels) -> worlds.put(world, commands(labels)));
 
         Commands commands = new Commands(config.getBoolean("commands.hide-plugin"),
                 commands(config.getStringList("commands.discovery-labels")),

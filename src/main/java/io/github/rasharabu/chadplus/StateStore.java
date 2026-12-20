@@ -2,10 +2,6 @@ package io.github.rasharabu.chadplus;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
@@ -153,21 +149,9 @@ final class StateStore {
             muted.set(key + ".reason", mute.reason());
         });
 
-        Path destination = file.toPath();
         try {
-            Files.createDirectories(destination.getParent());
-            Path temporary = Files.createTempFile(destination.getParent(), "state-", ".tmp");
-            try {
-                yaml.save(temporary.toFile());
-                try {
-                    Files.move(temporary, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                } catch (AtomicMoveNotSupportedException unsupported) {
-                    Files.move(temporary, destination, StandardCopyOption.REPLACE_EXISTING);
-                }
-                saved = version;
-            } finally {
-                Files.deleteIfExists(temporary);
-            }
+            YamlFiles.write(file.toPath(), yaml.saveToString());
+            saved = version;
         } catch (IOException error) {
             logger.warning("Gagal menyimpan state.yml: " + error.getMessage());
         }

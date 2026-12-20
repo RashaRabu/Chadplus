@@ -1,0 +1,10 @@
+# Kata yang disensor dan aturan auto-shadowmute.
+enabled: true
+replacement: '*'
+words: [yatim, dongo, goblok, tolol, bangsat, anjing, kontol, memek]
+punishment:
+  enabled: true
+  strikes: 3
+  window-seconds: 300
+  mute-minutes: 60
+  reason: Spam kata kasar

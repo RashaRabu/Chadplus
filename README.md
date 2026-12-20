@@ -4,11 +4,28 @@ Plugin moderasi chat dan kontrol command untuk **Paper 26.2** dengan **Java 25**
 
 ## Instalasi
 
-1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.0.0.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/ee7c22b72738c863fc0aea93c411c553360d8047/ChadPlus-1.0.0.jar)
-2. Salin `ChadPlus-1.0.0.jar` ke folder `plugins/` server, lalu jalankan ulang server.
-3. Edit `plugins/ChadPlus/config.yml` sesuai aturan server. Jalankan `/chadplus reload` untuk menerapkannya.
+1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.1.0.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/download-v1.1.0/ChadPlus-1.1.0.jar)
+2. Salin `ChadPlus-1.1.0.jar` ke folder `plugins/` server, lalu jalankan ulang server. Kalau update dari versi lama, ganti JAR lamanya.
+3. Edit file yang dibutuhkan di `plugins/ChadPlus/`, lalu jalankan `/chadplus reload`.
 
-Maven menaruh JAR di `target/ChadPlus-1.0.0.jar`. Preferensi chat, status chat server, dan shadowmute yang masih aktif disimpan di `plugins/ChadPlus/state.yml`. Perubahan otomatis disimpan tiap dua detik saat ada data baru dan saat shutdown normal.
+Maven menaruh JAR di `target/ChadPlus-1.1.0.jar`. Saat upgrade dari v1.0, ChadPlus memindahkan pengaturan lama ke file terpisah, termasuk aturan world yang sudah aktif. Salinan config lama disimpan sebagai `config-v1.yml.bak`. File terpisah yang sudah ada tetap dipakai. Preferensi chat, status chat server, dan shadowmute yang masih aktif tetap tersimpan di `state.yml`.
+
+## File konfigurasi
+
+| File | Isi |
+| --- | --- |
+| `config.yml` | Panjang maksimum chat dan izin format warna. |
+| `badwords.yml` | Kata terlarang, karakter pengganti, dan auto-shadowmute. |
+| `word-whitelist.yml` | Kata atau frasa yang dikecualikan dari sensor. |
+| `command-whitelist.yml` | Daftar command global yang diizinkan saat whitelist aktif. |
+| `command-blocklist.yml` | Daftar command yang diblokir di semua world. |
+| `hide-plugin.yml` | Daftar command discovery plugin yang disembunyikan dan diblokir. |
+| `worlds/world.yml` | Contoh whitelist Overworld dengan nama bawaan `world`. |
+| `worlds/world_nether.yml` | Contoh whitelist Nether. |
+| `worlds/world_the_end.yml` | Contoh whitelist End. |
+| `anti-spam.yml`, `anti-caps.yml`, `anti-advertising.yml` | Pengaturan tiap filter chat. |
+| `broadcast.yml` | Rotasi pesan, interval, dan lebar teks tengah. |
+| `messages.yml` | Pesan dan notifikasi plugin. |
 
 ## Command
 
@@ -18,33 +35,36 @@ Maven menaruh JAR di `target/ChadPlus-1.0.0.jar`. Preferensi chat, status chat s
 | `/shadowunmute <nama>` | OP dan console | Cabut shadowmute. |
 | `/chattoggle` | Semua pemain | Sembunyikan atau tampilkan chat dari pemain lain. Pemain masih bisa mengirim chat dan melihat pesannya sendiri. |
 | `/serverchat <on\|off>` | OP dan console | Buka atau tutup pengiriman chat pemain di seluruh server. |
-| `/chadplus reload` | OP dan console | Muat ulang konfigurasi dan refresh tab completion. |
+| `/chadplus reload` | OP dan console | Muat ulang seluruh file konfigurasi dan refresh tab completion. |
 
 Chat toggle berlaku pada chat pemain standar Paper. Broadcast, notifikasi server, dan pesan privat dari command atau plugin lain tetap tampil. Saat chat server ditutup, pemain dengan `chadplus.chat.bypass` masih bisa mengirim chat.
 
-## Kontrol command
+## Whitelist command per world
 
-Secara bawaan, pemain biasa tidak dapat memakai atau melihat command discovery seperti `/plugins`, `/pl`, `/version`, dan `/help`, termasuk alias namespaced seperti `/bukkit:plugins`. ChadPlus juga menyembunyikan namespace `chadplus:` bagi pemain biasa. Console, log, dan daftar plugin server tetap memuat ChadPlus. `chadplus.plugins.see` mengizinkan discovery.
-
-Contoh di bawah memblokir `/msg` secara global dan menerapkan daftar izin berbeda di dua world. `whitelist-enabled: true` juga mewajibkan command ada di `allowed` secara global. Daftar kosong untuk suatu world menutup semua command pemain di world itu.
+Contoh isi `worlds/world.yml` untuk mengizinkan `/spawn` dan `/chattoggle` di Overworld.
 
 ```yaml
-commands:
-  hide-plugin: true
-  blocked: [msg, tell, w]
-  whitelist-enabled: false
-  allowed: [spawn, leave, chattoggle]
-  worlds:
-    lobby: [spawn, chattoggle]
-    arena: [leave, chattoggle]
+enabled: true
+allowed: [spawn, chattoggle]
 ```
 
-Label dapat berupa nama polos seperti `spawn` atau namespace seperti `essentials:spawn`. Alias dari command yang sama dapat ikut diizinkan bila labelnya menunjuk ke command terdaftar yang sama. `chadplus.commands.bypass` memberikan bypass blocker dan whitelist. Aturan berlaku pada command yang diketik pemain dan saran tab. Command yang plugin lain dispatch langsung serta daftar plugin yang ditampilkan plugin eksternal perlu dikelola di plugin tersebut.
+Contoh isi `worlds/world_nether.yml` untuk menutup semua command pemain biasa di Nether.
+
+```yaml
+enabled: true
+allowed: []
+```
+
+Contoh bawaan dimulai dengan `enabled: false`. Untuk world tambahan seperti `lobby`, buat `worlds/lobby.yml`. Kalau nama file berbeda dari nama world di server, isi `world: nama_world` di file itu. Saat whitelist global juga aktif, command harus lolos aturan global dan aturan world.
+
+Label dapat berupa nama polos seperti `spawn` atau namespace seperti `essentials:spawn`. Alias dapat ikut diizinkan jika mengarah ke command terdaftar yang sama. Izin `chadplus.commands.bypass` melewati blocklist dan whitelist. Aturan berlaku pada command yang diketik pemain dan saran tab. Command yang di-dispatch langsung oleh plugin lain mengikuti aturan plugin tersebut.
+
+Secara bawaan, pemain biasa tidak dapat memakai atau melihat command discovery seperti `/plugins`, `/pl`, `/version`, dan `/help`, termasuk alias namespaced seperti `/bukkit:plugins`. ChadPlus juga menyembunyikan namespace `chadplus:` bagi pemain biasa. Izin `chadplus.plugins.see` mengizinkan discovery. Console, log, dan daftar plugin server tetap memuat ChadPlus.
 
 ## Moderasi dan broadcast
 
-- Filter kata mengganti setiap kecocokan dengan `*`. Huruf besar, pengulangan karakter, spasi atau tanda baca di antara huruf, beberapa penggantian angka/simbol, dan beberapa karakter Unicode serupa ikut diperiksa. `toxic.allowed` melindungi kata atau frasa yang cocok dari sensor.
-- Secara bawaan, tiga pesan yang cocok dengan filter dalam lima menit memberi shadowmute selama 60 menit. Percobaan yang tertahan anti-spam tetap dihitung. Durasi, alasan, ambang, dan jendela waktu bisa diubah.
-- Anti-spam memeriksa laju chat dan pesan duplikat berurutan. Anti-caps mengubah pesan yang melewati batas menjadi huruf kecil. Anti-iklan memblokir link, domain bersufiks yang dikonfigurasi, dan IP. `advertising.allowed-hosts` mengizinkan host dan subdomainnya.
-- Broadcast berputar sesuai isi `broadcast.messages`. Gunakan warna klasik seperti `&a` atau hex seperti `&#F4C15D`. Awali baris dengan `[center]` untuk menengahkan teks berdasarkan font default Minecraft. Sesuaikan `broadcast.center-width` jika diperlukan. Pemain dengan `chadplus.chat.colors` juga bisa memakai format warna di chat.
-- `chadplus.filter.bypass` melewati filter kata, spam, caps, dan iklan. Semua izin bypass bawaan hanya untuk OP.
+- Filter kata mengganti setiap kecocokan dengan `*`. Huruf besar, pengulangan karakter, spasi atau tanda baca di antara huruf, beberapa penggantian angka dan simbol, serta beberapa karakter Unicode serupa ikut diperiksa. Daftar di `word-whitelist.yml` melindungi kata atau frasa yang cocok dari sensor.
+- Secara bawaan, tiga pesan yang cocok dengan filter dalam lima menit memberi shadowmute selama 60 menit. Percobaan yang tertahan anti-spam tetap dihitung. Durasi, alasan, ambang, dan jendela waktu bisa diubah di `badwords.yml`.
+- Anti-spam memeriksa laju chat dan pesan duplikat berurutan. Anti-caps mengubah pesan yang melewati batas menjadi huruf kecil. Anti-iklan memblokir link, domain bersufiks yang dikonfigurasi, dan IP. Daftar `allowed-hosts` di `anti-advertising.yml` mengizinkan host dan subdomainnya.
+- Broadcast berputar sesuai daftar `messages` di `broadcast.yml`. Gunakan warna klasik seperti `&a` atau hex seperti `&#F4C15D`. Awali baris dengan `[center]` untuk menengahkan teks berdasarkan font default Minecraft. Sesuaikan `center-width` jika diperlukan. Pemain dengan `chadplus.chat.colors` juga bisa memakai format warna di chat.
+- Izin `chadplus.filter.bypass` melewati filter kata, spam, caps, dan iklan. Semua izin bypass bawaan hanya untuk OP.

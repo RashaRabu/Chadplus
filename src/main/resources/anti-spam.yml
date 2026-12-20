@@ -1,0 +1,4 @@
+enabled: true
+max-messages: 4
+window-seconds: 5
+duplicate-seconds: 3

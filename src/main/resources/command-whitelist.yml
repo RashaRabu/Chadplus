@@ -1,0 +1,3 @@
+# Jika aktif, hanya command di daftar ini dan command admin ChadPlus bagi staf yang bisa dipakai.
+enabled: false
+allowed: [chattoggle]

@@ -1,9 +1,6 @@
 package io.github.rasharabu.chadplus;
 
-import java.io.File;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -14,7 +11,6 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -27,12 +23,11 @@ public final class ChadPlus extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
         try {
-            settings = readSettings();
+            settings = ConfigFiles.load(getDataFolder().toPath());
             state = new StateStore(getDataFolder(), getLogger());
         } catch (IOException | InvalidConfigurationException | IllegalArgumentException error) {
-            getLogger().log(Level.SEVERE, "ChadPlus gagal memuat config.yml atau state.yml", error);
+            getLogger().log(Level.SEVERE, "ChadPlus gagal memuat konfigurasi atau state.yml", error);
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -65,21 +60,6 @@ public final class ChadPlus extends JavaPlugin {
 
     private void message(CommandSender receiver, String key, Map<String, String> variables) {
         receiver.sendMessage(ChatText.message(settings, key, variables));
-    }
-
-    private Settings readSettings() throws IOException, InvalidConfigurationException {
-        YamlConfiguration config = new YamlConfiguration();
-        config.load(new File(getDataFolder(), "config.yml"));
-        try (var resource = getResource("config.yml")) {
-            if (resource == null) {
-                throw new IOException("config.yml hilang dari JAR");
-            }
-            YamlConfiguration defaults = new YamlConfiguration();
-            defaults.load(new InputStreamReader(resource, StandardCharsets.UTF_8));
-            config.setDefaults(defaults);
-            config.options().copyDefaults(true);
-        }
-        return Settings.load(config);
     }
 
     private void startBroadcast() {
@@ -186,7 +166,7 @@ public final class ChadPlus extends JavaPlugin {
             return false;
         }
         try {
-            settings = readSettings();
+            settings = ConfigFiles.load(getDataFolder().toPath());
         } catch (IOException | InvalidConfigurationException | IllegalArgumentException error) {
             getLogger().log(Level.WARNING, "Config ChadPlus gagal dimuat ulang", error);
             message(sender, "reload-failed");

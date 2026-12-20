@@ -1,0 +1,7 @@
+enabled: true
+initial-delay-seconds: 120
+interval-seconds: 300
+# Lebar layar chat dalam piksel font default Minecraft.
+center-width: 320
+messages:
+  - '[center]&#F4C15D&lSelamat datang di server!'
