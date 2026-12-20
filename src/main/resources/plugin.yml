@@ -1,0 +1,41 @@
+name: ChadPlus
+version: '1.0.0'
+main: io.github.rasharabu.chadplus.ChadPlus
+api-version: '26.2'
+description: Chat moderation and command controls for Paper
+commands:
+  chadplus:
+    description: Manage ChadPlus
+    usage: /chadplus reload
+    permission: chadplus.admin
+  shadowmute:
+    description: Quietly mute a known player
+    usage: /shadowmute <nama> <menit> <alasan>
+    permission: chadplus.admin
+  shadowunmute:
+    description: Remove a player's shadowmute
+    usage: /shadowunmute <nama>
+    permission: chadplus.admin
+  chattoggle:
+    description: Toggle incoming player chat
+    usage: /chattoggle
+    permission: chadplus.toggle
+  serverchat:
+    description: Toggle global player chat
+    usage: /serverchat <on|off>
+    permission: chadplus.admin
+permissions:
+  chadplus.admin:
+    default: op
+  chadplus.toggle:
+    default: true
+  chadplus.commands.bypass:
+    default: op
+  chadplus.plugins.see:
+    default: op
+  chadplus.chat.bypass:
+    default: op
+  chadplus.filter.bypass:
+    default: op
+  chadplus.chat.colors:
+    default: op

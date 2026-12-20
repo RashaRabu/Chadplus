@@ -1,0 +1,76 @@
+commands:
+  # hide-plugin menyembunyikan command discovery di sisi player.
+  hide-plugin: true
+  discovery-labels: [plugins, pl, version, ver, about, help, '?']
+  # Label polos juga memblokir alias namespaced dengan nama yang sama.
+  blocked: []
+  # Jika aktif, hanya allow-list dan command admin milik staf yang berlaku.
+  whitelist-enabled: false
+  allowed: [chattoggle]
+  # Setiap nama world yang terdaftar hanya mengizinkan label di bawahnya.
+  # Tambahkan command yang diperlukan, termasuk chattoggle bila diinginkan.
+  worlds: {}
+  # worlds:
+  #   lobby: [spawn, chattoggle]
+  #   arena: [leave, chattoggle]
+
+chat:
+  max-length: 256
+  player-colors: true
+
+toxic:
+  enabled: true
+  replacement: '*'
+  blocked: [yatim, dongo, goblok, tolol, bangsat, anjing, kontol, memek]
+  allowed: [dong]
+  punishment:
+    enabled: true
+    strikes: 3
+    window-seconds: 300
+    mute-minutes: 60
+    reason: Spam kata kasar
+
+spam:
+  enabled: true
+  max-messages: 4
+  window-seconds: 5
+  duplicate-seconds: 3
+
+caps:
+  enabled: true
+  min-letters: 8
+  max-percent: 70
+
+advertising:
+  enabled: true
+  # Memperbolehkan host ini dan subdomainnya.
+  allowed-hosts: []
+  domain-suffixes: [com, net, org, io, gg, id, me, xyz, info, biz, co, uk, de, ru, online, shop, dev, app, site, games, mc]
+
+broadcast:
+  enabled: true
+  initial-delay-seconds: 120
+  interval-seconds: 300
+  # Lebar layar chat dalam piksel font default Minecraft.
+  center-width: 320
+  messages:
+    - '[center]&#F4C15D&lSelamat datang di server!'
+
+messages:
+  prefix: '&#F4C15D&lChadPlus &8» &r'
+  denied: '&cCommand ini tidak tersedia.'
+  players-only: '&cCommand ini hanya bisa dipakai player.'
+  chat-hidden: '&7Chat dari player lain disembunyikan.'
+  chat-visible: '&aChat dari player lain ditampilkan.'
+  server-open: '&aChat server dibuka.'
+  server-closed: '&cChat server ditutup.'
+  too-long: '&cPesan lo terlalu panjang.'
+  spam: '&cTunggu sebentar sebelum mengirim chat lagi.'
+  advertising: '&cAlamat atau link tersebut tidak diizinkan.'
+  player-missing: '&cPlayer itu tidak ditemukan.'
+  invalid-minutes: '&cMenit harus berupa angka positif.'
+  muted: '&a{player} kena shadowmute selama {minutes} menit. Alasan: &f{reason}'
+  unmuted: '&aShadowmute {player} dicabut.'
+  not-muted: '&e{player} tidak sedang kena shadowmute.'
+  reloaded: '&aKonfigurasi dimuat ulang.'
+  reload-failed: '&cKonfigurasi gagal dimuat. Periksa log server.'
