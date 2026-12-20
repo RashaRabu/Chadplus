@@ -1,0 +1,5 @@
+# Salin ke plugins/ChadPlus/worlds/duels.yml.
+world: duels
+enabled: true
+allowed:
+  - 'duel leave'

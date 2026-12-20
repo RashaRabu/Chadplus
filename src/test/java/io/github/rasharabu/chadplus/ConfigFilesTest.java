@@ -90,6 +90,24 @@ class ConfigFilesTest {
     }
 
     @Test
+    void worldWhitelistCanAllowOneExactInvocation() throws Exception {
+        ConfigFiles.load(directory);
+        Files.writeString(directory.resolve("worlds/duels.yml"), "enabled: true\nallowed: ['/duel leave']\n");
+        Set<String> rules = ConfigFiles.load(directory).commands().worlds().get("duels");
+
+        assertEquals(Set.of("duel leave"), rules);
+        assertTrue(CommandFilter.matchesWhitelist(rules, "duel", " leave"));
+        assertTrue(CommandFilter.matchesWhitelist(rules, "duel", null));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "duel", ""));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "duel", " accept"));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "duel", " leave player"));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "duel", "  leave"));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "duelplugin:duel", " leave"));
+        assertFalse(CommandFilter.matchesWhitelist(rules, "spawn", ""));
+        assertTrue(CommandFilter.matchesWhitelist(Set.of("duel"), "duel", " accept"));
+    }
+
+    @Test
     void reloadsEachWorldFileAndRejectsConflictingActiveRules() throws Exception {
         ConfigFiles.load(directory);
         Files.writeString(directory.resolve("worlds/world.yml"), "enabled: true\nallowed: [spawn]\n");

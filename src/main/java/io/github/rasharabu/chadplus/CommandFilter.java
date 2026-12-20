@@ -23,12 +23,9 @@ final class CommandFilter implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onCommand(PlayerCommandPreprocessEvent event) {
         String input = event.getMessage().strip();
-        int end = 0;
-        while (end < input.length() && !Character.isWhitespace(input.charAt(end))) {
-            end++;
-        }
+        int end = Settings.labelEnd(input);
         String label = Settings.label(input.substring(0, end));
-        if (!label.isEmpty() && rules(event.getPlayer()).blocks(label)) {
+        if (rules(event.getPlayer()).blocks(label, input.substring(end))) {
             event.setCancelled(true);
             plugin.message(event.getPlayer(), "denied");
         }
@@ -37,7 +34,7 @@ final class CommandFilter implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onSuggestions(PlayerCommandSendEvent event) {
         PlayerRules rules = rules(event.getPlayer());
-        event.getCommands().removeIf(label -> rules.blocks(Settings.label(label)));
+        event.getCommands().removeIf(label -> rules.blocks(Settings.label(label), null));
     }
 
     @EventHandler
@@ -54,7 +51,7 @@ final class CommandFilter implements Listener {
 
     private record PlayerRules(Settings.Commands config, Set<String> world, boolean bypass,
                                boolean seePlugins, boolean admin) {
-        boolean blocks(String label) {
+        boolean blocks(String label, String arguments) {
             String root = Settings.root(label);
             Command command = Bukkit.getCommandMap().getCommand(label);
             String name = command == null ? root : Settings.label(command.getName());
@@ -68,22 +65,23 @@ final class CommandFilter implements Listener {
             if (bypass) {
                 return false;
             }
-            if ((world != null && !allowed(world, label, root, name, command))
+            if ((world != null && !allowed(world, label, arguments, root, name, command))
                     || listed(config.blocked(), label, root, name)) {
                 return true;
             }
             if (admin && ownCommand) {
                 return false;
             }
-            return config.whitelist() && !allowed(config.allowed(), label, root, name, command);
+            return config.whitelist() && !allowed(config.allowed(), label, arguments, root, name, command);
         }
 
         private static boolean listed(Set<String> values, String label, String root, String name) {
             return values.contains(label) || values.contains(root) || values.contains(name);
         }
 
-        private static boolean allowed(Set<String> values, String label, String root, String name, Command command) {
-            if (values.contains(label)) {
+        private static boolean allowed(Set<String> values, String label, String arguments,
+                                       String root, String name, Command command) {
+            if (matchesWhitelist(values, label, arguments)) {
                 return true;
             }
             // A namespaced variant inherits an allow entry only if it resolves to the same command.
@@ -91,5 +89,14 @@ final class CommandFilter implements Listener {
                     && ((values.contains(root) && Bukkit.getCommandMap().getCommand(root) == command)
                     || (values.contains(name) && Bukkit.getCommandMap().getCommand(name) == command));
         }
+    }
+
+    static boolean matchesWhitelist(Set<String> values, String label, String arguments) {
+        if (values.contains(label)) {
+            return true;
+        }
+        // The command tree only supplies root labels. A scoped entry keeps its root visible.
+        return arguments == null ? values.stream().anyMatch(value -> value.startsWith(label + " "))
+                : !arguments.isEmpty() && values.contains(label + arguments);
     }
 }

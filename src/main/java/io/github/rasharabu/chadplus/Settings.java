@@ -29,13 +29,13 @@ record Settings(
 
     static Settings load(FileConfiguration config, Map<String, List<String>> worldLabels) {
         Map<String, Set<String>> worlds = new HashMap<>();
-        worldLabels.forEach((world, labels) -> worlds.put(world, commands(labels)));
+        worldLabels.forEach((world, labels) -> worlds.put(world, whitelist(labels)));
 
         Commands commands = new Commands(config.getBoolean("commands.hide-plugin"),
                 commands(config.getStringList("commands.discovery-labels")),
                 commands(config.getStringList("commands.blocked")),
                 config.getBoolean("commands.whitelist-enabled"),
-                commands(config.getStringList("commands.allowed")), Map.copyOf(worlds));
+                whitelist(config.getStringList("commands.allowed")), Map.copyOf(worlds));
 
         ToxicFilter toxic = config.getBoolean("toxic.enabled")
                 ? new ToxicFilter(config.getStringList("toxic.blocked"),
@@ -85,6 +85,27 @@ record Settings(
 
     static String root(String label) {
         return label.substring(label.lastIndexOf(':') + 1);
+    }
+
+    static int labelEnd(String input) {
+        int end = 0;
+        while (end < input.length() && !Character.isWhitespace(input.charAt(end))) {
+            end++;
+        }
+        return end;
+    }
+
+    private static Set<String> whitelist(List<String> values) {
+        Set<String> entries = new HashSet<>();
+        for (String value : values) {
+            String input = value.strip();
+            int end = labelEnd(input);
+            String label = label(input.substring(0, end));
+            if (!label.isEmpty()) {
+                entries.add(end == input.length() ? label : label + " " + input.substring(end).strip());
+            }
+        }
+        return Set.copyOf(entries);
     }
 
     private static Set<String> commands(List<String> values) {
