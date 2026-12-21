@@ -40,6 +40,7 @@ public final class ChadPlus extends JavaPlugin {
             state.save();
         }, 40L, 40L);
         startBroadcast();
+        logCommandRules();
     }
 
     @Override
@@ -176,7 +177,15 @@ public final class ChadPlus extends JavaPlugin {
         startBroadcast();
         getServer().getOnlinePlayers().forEach(Player::updateCommands);
         message(sender, "reloaded");
+        logCommandRules();
         return true;
+    }
+
+    private void logCommandRules() {
+        Settings.Commands rules = settings.commands();
+        String global = rules.whitelist() ? "aktif (" + rules.allowed().size() + " entri)" : "nonaktif";
+        List<String> worlds = rules.worlds().keySet().stream().sorted().toList();
+        getLogger().info("Whitelist global " + global + " | World dengan whitelist " + worlds);
     }
 
     @Override

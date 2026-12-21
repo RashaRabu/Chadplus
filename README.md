@@ -4,11 +4,11 @@ Plugin moderasi chat dan kontrol command untuk **Paper 26.2** dengan **Java 25**
 
 ## Instalasi
 
-1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.2.0.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/download-v1.2.0/ChadPlus-1.2.0.jar)
-2. Salin `ChadPlus-1.2.0.jar` ke folder `plugins/` server, lalu jalankan ulang server. Kalau update dari versi lama, ganti JAR lamanya.
+1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.2.1.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/download-v1.2.1/ChadPlus-1.2.1.jar)
+2. Salin `ChadPlus-1.2.1.jar` ke folder `plugins/` server, lalu jalankan ulang server. Kalau update dari versi lama, ganti JAR lamanya.
 3. Edit file yang dibutuhkan di `plugins/ChadPlus/`, lalu jalankan `/chadplus reload`.
 
-Maven menaruh JAR di `target/ChadPlus-1.2.0.jar`. Saat upgrade dari v1.0, ChadPlus memindahkan pengaturan lama ke file terpisah, termasuk aturan world yang sudah aktif. Salinan config lama disimpan sebagai `config-v1.yml.bak`. File terpisah yang sudah ada tetap dipakai. Preferensi chat, status chat server, dan shadowmute yang masih aktif tetap tersimpan di `state.yml`.
+Maven menaruh JAR di `target/ChadPlus-1.2.1.jar`. Saat upgrade dari v1.0, ChadPlus memindahkan pengaturan lama ke file terpisah, termasuk aturan world yang sudah aktif. Salinan config lama disimpan sebagai `config-v1.yml.bak`. File terpisah yang sudah ada tetap dipakai. Preferensi chat, status chat server, dan shadowmute yang masih aktif tetap tersimpan di `state.yml`.
 
 ## File konfigurasi
 
@@ -59,7 +59,7 @@ Contoh bawaan dimulai dengan `enabled: false`. Untuk world tambahan seperti `lob
 
 Tambahkan subcommand ke entri whitelist untuk mengizinkan satu penggunaan saja. Misalnya, `allowed: ['duel leave']` hanya mengizinkan `/duel leave` dengan argumen yang ditulis persis. Entri dengan argumen berlaku untuk label yang ditulis. [Contoh duels.yml](examples/worlds/duels.yml)
 
-Label dapat berupa nama polos seperti `spawn` atau namespace seperti `essentials:spawn`. Alias dapat ikut diizinkan jika mengarah ke command terdaftar yang sama. Izin `chadplus.commands.bypass` melewati blocklist dan whitelist. Aturan berlaku pada command yang diketik pemain dan saran tab. Command yang di-dispatch langsung oleh plugin lain mengikuti aturan plugin tersebut.
+Label dapat berupa nama polos seperti `spawn` atau namespace seperti `essentials:spawn`. Tuliskan setiap alias atau label namespaced yang ingin diizinkan. Console menampilkan status whitelist global, jumlah entri aktif, dan world yang memiliki aturan setelah startup dan reload. Izin `chadplus.commands.bypass` melewati blocklist dan whitelist. Aturan berlaku pada command yang diketik pemain dan saran tab. Command yang di-dispatch langsung oleh plugin lain mengikuti aturan plugin tersebut.
 
 Secara bawaan, pemain biasa tidak dapat memakai atau melihat command discovery seperti `/plugins`, `/pl`, `/version`, dan `/help`, termasuk alias namespaced seperti `/bukkit:plugins`. ChadPlus juga menyembunyikan namespace `chadplus:` bagi pemain biasa. Izin `chadplus.plugins.see` mengizinkan discovery. Console, log, dan daftar plugin server tetap memuat ChadPlus.
 

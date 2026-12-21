@@ -1,3 +1,4 @@
 # Jika aktif, hanya command di daftar ini dan command admin ChadPlus bagi staf yang bisa dipakai.
+# Tulis alias dan label namespaced yang ingin diizinkan sebagai entri terpisah.
 enabled: false
 allowed: [chattoggle]

@@ -65,29 +65,18 @@ final class CommandFilter implements Listener {
             if (bypass) {
                 return false;
             }
-            if ((world != null && !allowed(world, label, arguments, root, name, command))
+            if ((world != null && !matchesWhitelist(world, label, arguments))
                     || listed(config.blocked(), label, root, name)) {
                 return true;
             }
             if (admin && ownCommand) {
                 return false;
             }
-            return config.whitelist() && !allowed(config.allowed(), label, arguments, root, name, command);
+            return config.whitelist() && !matchesWhitelist(config.allowed(), label, arguments);
         }
 
         private static boolean listed(Set<String> values, String label, String root, String name) {
             return values.contains(label) || values.contains(root) || values.contains(name);
-        }
-
-        private static boolean allowed(Set<String> values, String label, String arguments,
-                                       String root, String name, Command command) {
-            if (matchesWhitelist(values, label, arguments)) {
-                return true;
-            }
-            // A namespaced variant inherits an allow entry only if it resolves to the same command.
-            return command != null
-                    && ((values.contains(root) && Bukkit.getCommandMap().getCommand(root) == command)
-                    || (values.contains(name) && Bukkit.getCommandMap().getCommand(name) == command));
         }
     }
 

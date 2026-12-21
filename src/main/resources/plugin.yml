@@ -1,5 +1,5 @@
 name: ChadPlus
-version: '1.2.0'
+version: '1.2.1'
 main: io.github.rasharabu.chadplus.ChadPlus
 api-version: '26.2'
 description: Chat moderation and command controls for Paper
