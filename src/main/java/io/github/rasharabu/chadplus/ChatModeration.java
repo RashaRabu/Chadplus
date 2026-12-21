@@ -36,8 +36,9 @@ final class ChatModeration implements Listener {
         this.state = state;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onChat(AsyncChatEvent event) {
+    // Formatters can capture the message in their renderer before Paper delivers it.
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onChatMessage(AsyncChatEvent event) {
         Settings settings = plugin.settings();
         Settings.Moderation rules = settings.moderation();
         Player player = event.getPlayer();
@@ -58,14 +59,11 @@ final class ChatModeration implements Listener {
         boolean colored = rules.colors() && raw.indexOf('&') >= 0 && player.hasPermission("chadplus.chat.colors");
         Component parsed = colored ? ChatText.colored(raw) : original;
         String message = colored ? PLAIN.serialize(parsed) : raw;
-        boolean shadowed = state.muted(id, now);
-
         if (!player.hasPermission("chadplus.filter.bypass")) {
             ToxicFilter.Result toxic = rules.toxic() == null
                     ? new ToxicFilter.Result(message, false) : rules.toxic().apply(message);
-            if (toxic.matched() && !shadowed && rules.punishment() != null) {
+            if (toxic.matched() && rules.punishment() != null && !state.muted(id, now)) {
                 recordStrike(player, rules.punishment(), now);
-                shadowed = state.muted(id, now);
             }
             if (rules.ads() != null && rules.ads().blocks(message)) {
                 reject(event, settings, "advertising");
@@ -85,8 +83,13 @@ final class ChatModeration implements Listener {
         if (!original.equals(parsed)) {
             event.message(parsed);
         }
+    }
 
-        if (shadowed || state.muted(id, now)) {
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onChatAudience(AsyncChatEvent event) {
+        Player player = event.getPlayer();
+        UUID id = player.getUniqueId();
+        if (state.muted(id, System.currentTimeMillis())) {
             event.viewers().removeIf(viewer -> !player.equals(viewer));
         } else if (state.hasHiddenChat()) {
             event.viewers().removeIf(viewer -> viewer instanceof Player recipient

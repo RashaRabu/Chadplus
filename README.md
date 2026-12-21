@@ -4,11 +4,11 @@ Plugin moderasi chat dan kontrol command untuk **Paper 26.2** dengan **Java 25**
 
 ## Instalasi
 
-1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.2.1.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/download-v1.2.1/ChadPlus-1.2.1.jar)
-2. Salin `ChadPlus-1.2.1.jar` ke folder `plugins/` server, lalu jalankan ulang server. Kalau update dari versi lama, ganti JAR lamanya.
+1. Build dengan `mvn clean verify` atau pakai JAR yang sudah diuji. [Unduh ChadPlus-1.2.2.jar](https://raw.githubusercontent.com/RashaRabu/Chadplus/download-v1.2.2/ChadPlus-1.2.2.jar)
+2. Salin `ChadPlus-1.2.2.jar` ke folder `plugins/` server, lalu jalankan ulang server. Kalau update dari versi lama, ganti JAR lamanya.
 3. Edit file yang dibutuhkan di `plugins/ChadPlus/`, lalu jalankan `/chadplus reload`.
 
-Maven menaruh JAR di `target/ChadPlus-1.2.1.jar`. Saat upgrade dari v1.0, ChadPlus memindahkan pengaturan lama ke file terpisah, termasuk aturan world yang sudah aktif. Salinan config lama disimpan sebagai `config-v1.yml.bak`. File terpisah yang sudah ada tetap dipakai. Preferensi chat, status chat server, dan shadowmute yang masih aktif tetap tersimpan di `state.yml`.
+Maven menaruh JAR di `target/ChadPlus-1.2.2.jar`. Saat upgrade dari v1.0, ChadPlus memindahkan pengaturan lama ke file terpisah, termasuk aturan world yang sudah aktif. Salinan config lama disimpan sebagai `config-v1.yml.bak`. File terpisah yang sudah ada tetap dipakai. Preferensi chat, status chat server, dan shadowmute yang masih aktif tetap tersimpan di `state.yml`.
 
 ## File konfigurasi
 
